@@ -64,9 +64,11 @@ def word_guessed():
     global secret_word
     global letters_guessed
 
-    ####### YOUR CODE HERE ######
-    pass # This tells your code to skip this function; delete it when you
-         # start working on this function
+    result = True
+    for letter in secret_word:
+        if letter not in letters_guessed:
+            result = False
+    return result
 
 
 def print_guessed():
@@ -75,10 +77,31 @@ def print_guessed():
     '''
     global secret_word
     global letters_guessed
-    
-    ####### YOUR CODE HERE ######
-    pass # This tells your code to skip this function; delete it when you
-         # start working on this function
+    character_list = []
+    for letter in secret_word:
+        if letter in letters_guessed:
+            character_list.append(letter)
+        else:
+            character_list.append('-')
+
+
+# my function with an extension
+def print_guessed(secret_word,letters_guessed):
+    character_list=[]
+    for letter in secret_word:
+        if letter in letters_guessed:
+            character_list.append(letter)
+        else:
+            character_list.append('-')
+# now im collecting the letters of the alphabet which have not been guessed
+alphabet="abcdefghijklmnopqrstuvwxyz"
+not_guessed_list=[]
+for letter in alphabet:
+    if letter not in letters_guessed:
+        not_guessed_list.append(letter)
+word_string=''.join(character_list)
+not_guessed_string=' '.join(not_guessed_list)
+return word_string+"\nLetters not guessed yet: "+not_guessed_string
 
 def play_hangman():
     # Actually play the hangman game
@@ -86,9 +109,28 @@ def play_hangman():
     global letters_guessed
     # Put the mistakes_made variable here, since you'll only use it in this function
     mistakes_made = 0
+    letters_guessed = []   # starting each game with no guesses
+       while True:
+        print(MAX_GUESSES - mistakes_made, "guesses left")
+        print(print_guessed())
 
-    # Update secret_word. Don't uncomment this line until you get to Step 8.
-    # secret_word  = get_word()
+        letter = input("Guess a letter: ")
+        letter = letter.lower()
 
-    ####### YOUR CODE HERE ######
+        if letter in letters_guessed:
+            print("You already guessed that letter.")
+        else:
+            letters_guessed.append(letter)
+
+            if letter in secret_word:
+                print("Good guess!")
+                if word_guessed():
+                    print("You win! The word was", secret_word)
+                    break
+            else:
+                print("Sorry, that letter is not in the word.")
+                mistakes_made = mistakes_made + 1
+                if mistakes_made == MAX_GUESSES:
+                    print("You lose! The word was", secret_word)
+                    break
     return None
