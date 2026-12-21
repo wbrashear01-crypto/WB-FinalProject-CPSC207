@@ -85,23 +85,16 @@ def print_guessed():
             character_list.append('-')
 
 
-# my function with an extension
-def print_guessed(secret_word,letters_guessed):
-    character_list=[]
-    for letter in secret_word:
-        if letter in letters_guessed:
-            character_list.append(letter)
-        else:
-            character_list.append('-')
+# with the extension
 # now im collecting the letters of the alphabet which have not been guessed
-alphabet="abcdefghijklmnopqrstuvwxyz"
-not_guessed_list=[]
-for letter in alphabet:
-    if letter not in letters_guessed:
-        not_guessed_list.append(letter)
-word_string=''.join(character_list)
-not_guessed_string=' '.join(not_guessed_list)
-return word_string+"\nLetters not guessed yet: "+not_guessed_string
+    alphabet="abcdefghijklmnopqrstuvwxyz"
+    not_guessed_list=[]
+    for letter in alphabet:
+        if letter not in letters_guessed:
+            not_guessed_list.append(letter)
+    word_string=''.join(character_list)
+    not_guessed_string=' '.join(not_guessed_list)
+    return word_string+"\nLetters not guessed yet: "+not_guessed_string
 
 def play_hangman():
     # Actually play the hangman game
@@ -110,7 +103,7 @@ def play_hangman():
     # Put the mistakes_made variable here, since you'll only use it in this function
     mistakes_made = 0
     letters_guessed = []   # starting each game with no guesses
-       while True:
+    while True:
         print(MAX_GUESSES - mistakes_made, "guesses left")
         print(print_guessed())
 
